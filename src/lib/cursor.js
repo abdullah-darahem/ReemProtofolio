@@ -1,22 +1,47 @@
-import { $ } from './dom.js';
-import { gsap } from './motion.js';
+import { reducedMotion } from './dom.js';
 
 export function initCursor() {
-  const cursor = $('#cursor');
-  const label = $('#cursorLabel');
-  if (!cursor || window.matchMedia('(hover: none)').matches) return;
-  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
-  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => {
-    cursor.classList.add('is-on');
-    xTo(e.clientX);
-    yTo(e.clientY);
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const el = document.querySelector('.cursor');
+  if (!fine || reducedMotion() || !el) return;
+
+  const html = document.documentElement;
+  html.classList.add('has-cursor');
+
+  const tag = el.querySelector('.cursor__tag');
+  let x = -100;
+  let y = -100;
+  let tx = x;
+  let ty = y;
+  let raf = 0;
+
+  const loop = () => {
+    x += (tx - x) * 0.18;
+    y += (ty - y) * 0.18;
+    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+    raf = Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4 ? requestAnimationFrame(loop) : 0;
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      const hit = e.target.closest('[data-cursor]');
+      const mode = hit ? hit.dataset.cursor : '';
+      if (document.body.dataset.cursor !== mode) {
+        document.body.dataset.cursor = mode || '';
+        tag.textContent = hit ? hit.dataset.cursorText || '' : '';
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('pointerleave', () => {
+    el.style.opacity = '0';
   });
-  document.addEventListener('pointerover', (e) => {
-    const t = e.target.closest('[data-cursor], a, button');
-    cursor.classList.toggle('is-hover', !!t && !t.dataset.cursor);
-    const text = t && t.dataset && t.dataset.cursor;
-    cursor.classList.toggle('is-label', !!text);
-    if (text) label.textContent = text;
+  document.addEventListener('pointerenter', () => {
+    el.style.opacity = '1';
   });
 }

@@ -3,9 +3,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   build: {
-    outDir: 'dist',
-    assetsInlineLimit: 0,
-    target: 'es2019',
-  },
-  server: { host: true, port: 5173 },
+    target: 'es2020',
+    cssCodeSplit: false,
+    assetsInlineLimit: 2048,
+    modulePreload: { polyfill: false }
+  }
 });

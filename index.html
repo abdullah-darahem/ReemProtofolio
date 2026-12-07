@@ -1,83 +1,125 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Reem Sleem — Designer &amp; Animator</title>
-<meta name="description" content="The portfolio of Reem Sleem. Expressive illustrations, graphic design, background art and 2D animation, from the first sketch to the finished work." />
-<meta name="theme-color" content="#131943" />
-<meta property="og:title" content="Reem Sleem — Designer &amp; Animator" />
-<meta property="og:description" content="Expressive illustrations, graphic design, background art and 2D animation, from the first sketch to the finished work." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="./assets/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;500&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-BAYcV6GJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-U_mpm2DA.css">
-</head>
-<body>
-  <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot__inner">
-      <p class="boot__label">REEM SLEEM<span>PORTFOLIO 2026</span></p>
-      <div class="boot__count"><span id="bootNum">00</span><i>%</i></div>
-      <p class="boot__word">Ink &amp; light</p>
+<html lang="en" class="is-home">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reem Sleem — Illustration, animation &amp; background art</title>
+    <meta
+      name="description"
+      content="Reem Sleem is a 2D animator and illustrator in Cairo. Expressive characters, imaginative worlds, and visual stories in graphic design, illustration, concept art and 2D animation."
+    />
+    <meta name="theme-color" content="#F7F5EE" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4E41A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23131943'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="./assets/ill-ouroboros-01-480.webp" media="(max-width: 700px)" />
+    <link rel="preload" as="image" href="./assets/ill-ouroboros-01-1400.webp" media="(min-width: 701px)" />
+    <script>
+      // Route-aware first paint: no flash of the home hero on deep links.
+      (function () {
+        document.documentElement.classList.add('js');
+        var h = location.hash;
+        if (h && h !== '#' && h !== '#/') document.documentElement.classList.remove('is-home');
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-B03-sdE-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-zOR0jbqR.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="brand" href="#/" aria-label="Reem Sleem, home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Reem&nbsp;Sleem</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/">Home</a>
+        <a href="#/index">Index</a>
+        <a href="#/about">About</a>
+        <a href="#/contact">Contact</a>
+      </nav>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="sheet" id="sheet" hidden>
+      <nav class="sheet__nav" aria-label="Menu">
+        <a href="#/" data-sheet-link>Home</a>
+        <a href="#/index" data-sheet-link>Index <em>40</em></a>
+        <a href="#/about" data-sheet-link>About</a>
+        <a href="#/contact" data-sheet-link>Contact</a>
+      </nav>
+      <p class="sheet__note">Illustration · Animation · Background art<br />Cairo, Egypt</p>
     </div>
-    <div class="boot__wipe"></div>
-  </div>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em id="cursorLabel"></em></span></div>
+    <main id="main">
+      <section class="hero" id="home">
+        <span class="field field--arc" aria-hidden="true"></span>
 
-  <header class="site-header" id="siteHeader">
-    <a class="brand" href="#/" data-link aria-label="Reem Sleem, home">
-      <span class="brand__mark"><img class="mark-ink" src="./assets/logo-dark-01.png" alt="" width="576" height="379" /><img class="mark-paper" src="./assets/logo-light-02.png" alt="" width="576" height="379" /></span>
-      <span class="brand__name">Reem Sleem</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/" data-link>Home</a>
-      <a href="#/index" data-link>Index</a>
-      <a href="#/about" data-link>About</a>
-      <a href="#/contact" data-link>Contact</a>
-    </nav>
-    <div class="header-meta">
-      <span class="header-meta__label">DESIGNER &amp; ANIMATOR</span>
-      <span class="header-meta__clock" id="clock" title="Local time in Cairo">CAIRO 00:00</span>
-    </div>
-  </header>
+        <p class="sticker sticker--eyebrow" data-parallax="0.05">Portfolio 2026 · Cairo</p>
 
-  <main id="app" tabindex="-1"></main>
+        <h1 class="hero__title">
+          <span class="hl hl--1">A little</span>
+          <span class="hl hl--2"><em>strange.</em></span>
+          <span class="hl hl--3">A lot of</span>
+          <span class="hl hl--4"><mark>story.</mark></span>
+        </h1>
 
-  <footer class="site-footer">
-    <div class="footer__top">
-      <p class="footer__eyebrow">SAY HELLO</p>
-      <a class="footer__mail" href="mailto:reemabdulaziz999@gmail.com" data-cursor="Copy">reemabdulaziz999@gmail.com</a>
-    </div>
-    <div class="footer__grid">
-      <div>
-        <p class="footer__label">ELSEWHERE</p>
-        <a class="footer__link" href="https://www.instagram.com/reem.sleem9" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+        <p class="hero__intro">
+          Expressive characters, imaginative worlds, and visual stories brought to life through
+          graphic design, illustration, concept art and 2D animation.
+        </p>
+
+        <figure class="cut hero__cut" data-tilt>
+          <span class="tape" aria-hidden="true"></span>
+          <img
+            src="assets/ill-ouroboros-01-1400.webp"
+            srcset="assets/ill-ouroboros-01-480.webp 480w, assets/ill-ouroboros-01-1400.webp 1400w"
+            sizes="(max-width: 700px) 78vw, 34vw"
+            width="1400"
+            height="1857"
+            alt="Frankenstein Ouroboros — a serpent devouring its own tail, drawn in ink"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption class="cut__cap">Frankenstein Ouroboros · Illustration</figcaption>
+          <span class="sticker sticker--star" aria-hidden="true">★ 40 projects</span>
+        </figure>
+
+        <div class="hero__actions">
+          <a class="btn" href="#/index">See all 40 works <span aria-hidden="true">↗</span></a>
+          <span class="sticker sticker--tag" aria-hidden="true">hand-drawn, always</span>
+          <p class="hero__note">From the first sketch to the finishing touches.</p>
+        </div>
+      </section>
+
+      <div id="rest"></div>
+    </main>
+
+    <footer class="foot">
+      <p class="foot__say">Let’s make something memorable.</p>
+      <div class="foot__row">
+        <a href="mailto:reemabdulaziz999@gmail.com">reemabdulaziz999@gmail.com</a>
+        <a href="https://www.instagram.com/reem.sleem9" target="_blank" rel="noopener">Instagram ↗</a>
+        <span class="foot__loc">Cairo, Egypt</span>
       </div>
-      <div>
-        <p class="footer__label">SITEMAP</p>
-        <a class="footer__link" href="#/" data-link>Home</a>
-        <a class="footer__link" href="#/index" data-link>Index</a>
-        <a class="footer__link" href="#/about" data-link>About</a>
-        <a class="footer__link" href="#/contact" data-link>Contact</a>
-      </div>
-      <div>
-        <p class="footer__label">CREDITS</p>
-        <p class="footer__small">Artwork, writing and photography © 2026 Reem Sleem. All rights reserved. For artwork usage or licensing, get in touch.</p>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span>© 2026 Reem Sleem</span>
-      <span>CAIRO, EGYPT</span>
-      <span class="footer__note">Rebuilt as a design study — content unchanged</span>
-    </div>
-  </footer>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="#/">Home</a><a href="#/index">Index</a><a href="#/about">About</a><a href="#/contact">Contact</a>
+      </nav>
+    </footer>
 
-  <div class="route-wipe" id="routeWipe" aria-hidden="true"></div>
+    <div class="wipe" aria-hidden="true">
+      <span class="wipe__s" style="--i:0"></span><span class="wipe__s" style="--i:1"></span
+      ><span class="wipe__s" style="--i:2"></span><span class="wipe__s" style="--i:3"></span
+      ><span class="wipe__s" style="--i:4"></span><span class="wipe__s" style="--i:5"></span
+      ><span class="wipe__s" style="--i:6"></span>
+    </div>
 
-</body>
+    <div class="cursor" aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__tag"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+  </body>
 </html>
