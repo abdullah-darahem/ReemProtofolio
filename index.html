@@ -1,125 +1,94 @@
 <!doctype html>
-<html lang="en" class="is-home">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reem Sleem — Illustration, animation &amp; background art</title>
-    <meta
-      name="description"
-      content="Reem Sleem is a 2D animator and illustrator in Cairo. Expressive characters, imaginative worlds, and visual stories in graphic design, illustration, concept art and 2D animation."
-    />
-    <meta name="theme-color" content="#F7F5EE" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4E41A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23131943'/%3E%3C/svg%3E" />
+    <meta name="description" content="Reem Sleem is a 2D animator and illustrator in Cairo. Expressive characters, imaginative worlds and visual stories in illustration, graphic design, background art and animation." />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d1d1f'/%3E%3C/svg%3E" />
     <link rel="preload" as="image" href="./assets/ill-ouroboros-01-480.webp" media="(max-width: 700px)" />
     <link rel="preload" as="image" href="./assets/ill-ouroboros-01-1400.webp" media="(min-width: 701px)" />
     <script>
-      // Route-aware first paint: no flash of the home hero on deep links.
-      (function () {
-        document.documentElement.classList.add('js');
-        var h = location.hash;
-        if (h && h !== '#' && h !== '#/') document.documentElement.classList.remove('is-home');
-      })();
+      document.documentElement.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
     </script>
-    <script type="module" crossorigin src="./assets/index-B03-sdE-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-zOR0jbqR.css">
+    <script type="module" crossorigin src="./assets/index-B34py8V1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-VqhIX4os.css">
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#work">Skip to the work</a>
 
-    <header class="top">
-      <a class="brand" href="#/" aria-label="Reem Sleem, home">
-        <span class="brand__mark" aria-hidden="true"></span>
-        <span class="brand__name">Reem&nbsp;Sleem</span>
+    <header class="nav">
+      <a class="nav__brand" href="#top" aria-label="Reem Sleem, top">
+        <span class="nav__mark" aria-hidden="true"></span>
+        <span>Reem Sleem</span>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#/">Home</a>
-        <a href="#/index">Index</a>
-        <a href="#/about">About</a>
-        <a href="#/contact">Contact</a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <a class="pill pill--dark nav__cta" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
     </header>
 
-    <div class="sheet" id="sheet" hidden>
-      <nav class="sheet__nav" aria-label="Menu">
-        <a href="#/" data-sheet-link>Home</a>
-        <a href="#/index" data-sheet-link>Index <em>40</em></a>
-        <a href="#/about" data-sheet-link>About</a>
-        <a href="#/contact" data-sheet-link>Contact</a>
-      </nav>
-      <p class="sheet__note">Illustration · Animation · Background art<br />Cairo, Egypt</p>
+    <div class="menu" id="menu" hidden>
+      <a href="#work" data-menu-link>Work</a>
+      <a href="#about" data-menu-link>About</a>
+      <a href="#contact" data-menu-link>Contact</a>
+      <p class="menu__note">Illustration · Animation · Background art<br />Cairo, Egypt</p>
     </div>
 
-    <main id="main">
-      <section class="hero" id="home">
-        <span class="field field--arc" aria-hidden="true"></span>
+    <main id="top">
+      <div class="sec-wrap" data-wrap style="--len: 1.2">
+        <section class="sec sec--hero" data-sec="hero" id="hero">
+          <div class="sec__inner hero">
+            <div class="hero__top">
+              <p class="eyebrow">Portfolio 2026 · Cairo</p>
+              <h1 class="hero__h1">
+                <span class="hl hl--a">A little</span>
+                <span class="hl hl--b">strange.</span>
+                <span class="hl hl--c">A lot of</span>
+                <span class="hl hl--d">story.</span>
+              </h1>
+            </div>
+            <div class="hero__bottom">
+              <p class="hero__intro">
+                Expressive characters, imaginative worlds, and visual stories brought to life through
+                graphic design, illustration, concept art and 2D animation.
+              </p>
+              <p class="hero__note">From the first sketch to the finishing touches.</p>
+              <p class="hero__hint"><span aria-hidden="true">↓</span> Scroll</p>
+            </div>
+          </div>
+        </section>
+      </div>
 
-        <p class="sticker sticker--eyebrow" data-parallax="0.05">Portfolio 2026 · Cairo</p>
-
-        <h1 class="hero__title">
-          <span class="hl hl--1">A little</span>
-          <span class="hl hl--2"><em>strange.</em></span>
-          <span class="hl hl--3">A lot of</span>
-          <span class="hl hl--4"><mark>story.</mark></span>
-        </h1>
-
-        <p class="hero__intro">
-          Expressive characters, imaginative worlds, and visual stories brought to life through
-          graphic design, illustration, concept art and 2D animation.
-        </p>
-
-        <figure class="cut hero__cut" data-tilt>
-          <span class="tape" aria-hidden="true"></span>
-          <img
-            src="assets/ill-ouroboros-01-1400.webp"
-            srcset="assets/ill-ouroboros-01-480.webp 480w, assets/ill-ouroboros-01-1400.webp 1400w"
-            sizes="(max-width: 700px) 78vw, 34vw"
-            width="1400"
-            height="1857"
-            alt="Frankenstein Ouroboros — a serpent devouring its own tail, drawn in ink"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <figcaption class="cut__cap">Frankenstein Ouroboros · Illustration</figcaption>
-          <span class="sticker sticker--star" aria-hidden="true">★ 40 projects</span>
-        </figure>
-
-        <div class="hero__actions">
-          <a class="btn" href="#/index">See all 40 works <span aria-hidden="true">↗</span></a>
-          <span class="sticker sticker--tag" aria-hidden="true">hand-drawn, always</span>
-          <p class="hero__note">From the first sketch to the finishing touches.</p>
-        </div>
-      </section>
-
-      <div id="rest"></div>
+      <div id="work"></div>
+      <div id="about"></div>
     </main>
 
-    <footer class="foot">
-      <p class="foot__say">Let’s make something memorable.</p>
-      <div class="foot__row">
-        <a href="mailto:reemabdulaziz999@gmail.com">reemabdulaziz999@gmail.com</a>
-        <a href="https://www.instagram.com/reem.sleem9" target="_blank" rel="noopener">Instagram ↗</a>
-        <span class="foot__loc">Cairo, Egypt</span>
+    <footer class="foot" id="contact">
+      <div class="foot__inner">
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="foot__h2">Let’s make<br />something<br />(memorab)</h2>
+        <div class="foot__row">
+          <a class="pill pill--light" href="mailto:reemabdulaziz999@gmail.com">reemabdulaziz999@gmail.com</a>
+          <a class="pill pill--ghost" href="https://www.instagram.com/reem.sleem9" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="foot__meta">
+          <span>Cairo, Egypt</span>
+          <span>© 2026 Reem Sleem</span>
+          <nav aria-label="Footer">
+            <a href="#top">Top</a><a href="#work">Work</a><a href="#about">About</a>
+          </nav>
+        </div>
       </div>
-      <nav class="foot__nav" aria-label="Footer">
-        <a href="#/">Home</a><a href="#/index">Index</a><a href="#/about">About</a><a href="#/contact">Contact</a>
-      </nav>
     </footer>
 
-    <div class="wipe" aria-hidden="true">
-      <span class="wipe__s" style="--i:0"></span><span class="wipe__s" style="--i:1"></span
-      ><span class="wipe__s" style="--i:2"></span><span class="wipe__s" style="--i:3"></span
-      ><span class="wipe__s" style="--i:4"></span><span class="wipe__s" style="--i:5"></span
-      ><span class="wipe__s" style="--i:6"></span>
-    </div>
-
-    <div class="cursor" aria-hidden="true">
-      <span class="cursor__dot"></span>
-      <span class="cursor__tag"></span>
-    </div>
-    <div class="grain" aria-hidden="true"></div>
-
+    <div class="progress" aria-hidden="true"><span></span></div>
   </body>
 </html>
