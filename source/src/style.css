@@ -276,18 +276,38 @@ ol {
 
 /* ---------- story / sections ---------- */
 
-.sec-wrap {
+.story {
   position: relative;
-  height: calc(100vh + var(--len, 1) * 100vh);
-  height: calc(100dvh + var(--len, 1) * 100dvh);
 }
 
-.sec {
+.story__stage {
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
+}
+
+.sec {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.sec.is-on {
+  visibility: visible;
+}
+
+.sec--flow {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  visibility: visible;
 }
 
 .sec__inner {
@@ -311,7 +331,7 @@ ol {
   font-weight: 500;
   line-height: var(--lead-h1);
   letter-spacing: -0.035em;
-  transform: translate3d(0, calc(var(--p, 0) * -6vh), 0);
+  transform: translate3d(0, calc(var(--p, 0) * -2vh), 0);
 }
 
 .hl {
@@ -337,6 +357,39 @@ ol {
 
 .js .hl {
   clip-path: inset(0 0 -20% 0);
+}
+
+/* hero: one-time masked line entrance (load + re-entry from above) */
+@keyframes lineIn {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 0.2em, 0);
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+.js .sec--hero.is-reveal .hl {
+  animation: lineIn 0.4s var(--ease) both;
+}
+.js .sec--hero.is-reveal .hl--b {
+  animation-delay: 0.09s;
+}
+.js .sec--hero.is-reveal .hl--c {
+  animation-delay: 0.18s;
+}
+.js .sec--hero.is-reveal .hl--d {
+  animation-delay: 0.27s;
+}
+
+/* hero: scroll-driven parallax, one easing, no bounce */
+.sec--hero .eyebrow {
+  opacity: calc(1 - var(--p, 0) * 1.6);
+}
+.sec--hero .hero__bottom {
+  opacity: calc(1 - var(--p, 0) * 1.6);
+  transform: translate3d(0, calc(var(--p, 0) * 2.4vh), 0);
 }
 
 .hero__bottom {
@@ -387,8 +440,8 @@ ol {
 
 .reel {
   display: grid;
-  grid-template-columns: minmax(280px, 38%) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3.5vw, 4rem);
+  grid-template-columns: minmax(280px, 50%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
   align-items: center;
   height: 100%;
 }
@@ -422,8 +475,8 @@ ol {
   position: relative;
   height: 46vh;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 74%, transparent 96%);
 }
 
 .reel__track {
@@ -435,7 +488,7 @@ ol {
   display: flex;
   align-items: baseline;
   gap: 0.5em;
-  font-size: clamp(1.75rem, 2.6vw, 2.6rem);
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -452,6 +505,9 @@ ol {
   transition: opacity var(--d2) var(--ease), transform var(--d2) var(--ease);
 }
 
+.reel__item:hover {
+  color: var(--fg-secondary);
+}
 .reel__item.is-on {
   color: var(--fg);
 }
@@ -471,10 +527,12 @@ ol {
 .reel__stage {
   position: relative;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
+  align-items: stretch;
   height: 100%;
   min-height: 0;
-  padding: 1rem 0;
+  padding: 1rem 0 1.9rem;
 }
 
 .frame {
@@ -595,6 +653,19 @@ ol {
   overflow: hidden;
 }
 
+.foot__link {
+  font-size: 1rem;
+  color: var(--inverse-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: rgba(245, 245, 247, 0.32);
+  transition: text-decoration-color var(--d2) var(--ease);
+}
+.foot__link:hover {
+  text-decoration-color: var(--inverse-fg);
+}
+
 .foot__row {
   display: flex;
   flex-wrap: wrap;
@@ -681,16 +752,16 @@ ol {
     height: 30vh;
   }
   .reel__item {
-    font-size: clamp(1.5rem, 6.4vw, 2rem);
+    font-size: clamp(1.5rem, 6.8vw, 2.25rem);
   }
   .reel__desc {
     display: none;
   }
   .reel__stage {
-    padding: 0;
+    padding: 0 0 1.6rem;
   }
   .reel__window {
-    height: 26vh;
+    height: 21vh;
   }
   .reel__left {
     gap: 0.75rem;
@@ -698,15 +769,7 @@ ol {
   .frame img {
     max-height: 100%;
   }
-  .sec-wrap[data-sec="about"] {
-    height: auto;
-  }
-  .sec-wrap[data-sec="about"] .sec {
-    position: static;
-    height: auto;
-    overflow: visible;
-  }
-  .sec-wrap[data-sec="about"] .sec__inner {
+  .sec--flow .sec__inner {
     height: auto;
     padding-top: 7rem;
     padding-bottom: 6rem;
@@ -737,6 +800,16 @@ ol {
   animation: none;
 }
 .rm .reel__item,
+.rm .sec--hero .hl {
+  animation: none !important;
+}
+
+.rm .hl,
+.rm .hero__bottom {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
 .rm .frame img,
 .rm .pill {
   transition: none;

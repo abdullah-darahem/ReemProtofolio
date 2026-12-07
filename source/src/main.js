@@ -38,11 +38,6 @@ function buildReel(group) {
   const items = byGroup(group);
   if (!items.length) return;
 
-  const wrap = document.createElement('div');
-  wrap.className = 'sec-wrap';
-  wrap.dataset.wrap = '';
-  wrap.style.setProperty('--len', String(items.length * 0.5));
-
   const sec = document.createElement('section');
   sec.className = 'sec';
   sec.dataset.sec = 'reel';
@@ -68,11 +63,9 @@ function buildReel(group) {
       '</div>' +
     '</div>';
 
-  document.getElementById('work').appendChild(wrap);
-  wrap.appendChild(sec);
+  document.getElementById('stage').appendChild(sec);
 
   const node = {
-    wrap,
     sec,
     items,
     nodes: [...sec.querySelectorAll('.reel__item')],
@@ -90,19 +83,24 @@ function buildReel(group) {
   return node;
 }
 
-GROUPS.forEach(buildReel);
+const queue = GROUPS.slice();
+const builtGroups = [];
+function buildNext() {
+  const g = queue.shift();
+  if (!g) return false;
+  buildReel(g);
+  builtGroups.push(g);
+  return true;
+}
+/* first reel is part of the initial paint path; the rest are deferred */
+buildNext();
 
 /* ---------------- about ---------------- */
 
-(function buildAbout() {
+function buildAbout() {
   const a = site.about;
-  const wrap = document.createElement('div');
-  wrap.className = 'sec-wrap';
-  wrap.dataset.wrap = '';
-  wrap.dataset.sec = 'about';
-  wrap.style.setProperty('--len', '1.1');
   const sec = document.createElement('section');
-  sec.className = 'sec';
+  sec.className = 'sec sec--flow';
   sec.dataset.sec = 'about';
   sec.id = 'about-section';
   sec.innerHTML =
@@ -119,21 +117,10 @@ GROUPS.forEach(buildReel);
         '</div>' +
       '</div>' +
     '</div>';
-  const anchor = document.getElementById('about');
-  anchor.appendChild(wrap);
-  wrap.appendChild(sec);
-})();
+  document.getElementById('about').appendChild(sec);
+}
 
 /* ---------------- reel state ---------------- */
-
-function measure() {
-  reels.forEach((r) => {
-    const first = r.nodes[0];
-    if (!first) return;
-    r.offsets = r.nodes.map((n) => n.offsetTop + n.offsetHeight / 2);
-    r.windowH = r.window.offsetHeight;
-  });
-}
 
 function setActive(r, i) {
   if (i === r.active) return;
@@ -178,50 +165,91 @@ function setActive(r, i) {
 
 /* ---------------- scroll engine ---------------- */
 
-const wraps = [...document.querySelectorAll('[data-wrap]')];
-const secs = [...document.querySelectorAll('[data-sec]')];
+const story = document.getElementById('story');
+const stage = document.getElementById('stage');
+let sections = [...stage.querySelectorAll('.sec')];
 const progress = document.querySelector('.progress span');
-let tops = [];
-let range = [];
 let docRange = 1;
 let smooth = window.scrollY;
 let raf = 0;
+let spans = [];
+const heroSec = document.querySelector('.sec--hero');
+let revealTimer = 0;
+
+function revealHero() {
+  if (!heroSec || RM) return;
+  heroSec.classList.remove('is-reveal');
+  void heroSec.offsetWidth;
+  heroSec.classList.add('is-reveal');
+  clearTimeout(revealTimer);
+  revealTimer = setTimeout(() => heroSec.classList.remove('is-reveal'), 900);
+}
+let totalLen = 0;
+let storyTop = 0;
+let activeSec = null;
+let lastY = 0;
+
+function lenFor(sec) {
+  if (sec.dataset.sec === 'hero') return 2700;
+  const r = reels.find((x) => x.sec === sec);
+  return r ? 4200 + r.items.length * 40 : 4200;
+}
+
+function measure() {
+  reels.forEach((r) => {
+    const first = r.nodes[0];
+    if (!first) return;
+    r.offsets = r.nodes.map((n) => n.offsetTop + n.offsetHeight / 2);
+    r.windowH = r.window.offsetHeight;
+  });
+}
 
 function layout() {
+  sections = [...stage.querySelectorAll('.sec')];
   const vh = innerHeight;
-  tops = wraps.map((w) => w.getBoundingClientRect().top + window.scrollY);
-  range = wraps.map((w) => Math.max(1, w.offsetHeight - vh));
+  spans = [];
+  totalLen = 0;
+  sections.forEach((s) => {
+    const len = lenFor(s);
+    spans.push({ el: s, start: totalLen, len });
+    totalLen += len;
+  });
+  story.style.height = totalLen + vh + 'px';
+  storyTop = story.getBoundingClientRect().top + window.scrollY;
   docRange = Math.max(1, document.documentElement.scrollHeight - vh);
   measure();
   update(window.scrollY, true);
 }
 
 function update(y, force) {
-  const vh = innerHeight;
-  wraps.forEach((w, i) => {
-    const p = clamp((y - tops[i]) / range[i], 0, 1);
-    w.style.setProperty('--p', p.toFixed(4));
-    const sec = secs[i];
-    if (sec) sec.classList.toggle('is-on', p > 0.001 && p < 0.999);
-  });
-
-  reels.forEach((r) => {
-    const i = wraps.indexOf(r.wrap);
-    if (i < 0) return;
-    const p = clamp((y - tops[i]) / range[i], 0, 1);
+  const local = clamp(y - storyTop, 0, totalLen);
+  let idx = 0;
+  for (let k = 0; k < spans.length; k++) if (local >= spans[k].start) idx = k;
+  const cur = spans[idx];
+  if (!cur) return;
+  const p = clamp((local - cur.start) / cur.len, 0, 1);
+  cur.el.style.setProperty('--p', p.toFixed(4));
+  if (force || cur.el !== activeSec) {
+    const prev = activeSec;
+    activeSec = cur.el;
+    spans.forEach((s) => s.el.classList.toggle('is-on', s.el === cur.el));
+    if (cur.el === heroSec && prev && prev !== heroSec && y < lastY) revealHero();
+  }
+  lastY = y;
+  const r = reels.find((x) => x.sec === cur.el);
+  if (r) {
     const t = p * (r.items.length - 1);
     const i0 = Math.floor(t);
     const i1 = Math.min(r.items.length - 1, i0 + 1);
     const f = t - i0;
     if (r.offsets.length) {
-      const cy = (r.offsets[i0] + (r.offsets[i1] - r.offsets[i0]) * f);
+      const cy = r.offsets[i0] + (r.offsets[i1] - r.offsets[i0]) * f;
       const shift = r.windowH / 2 - cy;
       r.track.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
     }
     const active = Math.round(t);
     if (active !== r.active || force) setActive(r, active);
-  });
-
+  }
   if (progress) progress.style.setProperty('--progress', clamp(y / docRange, 0, 1).toFixed(4));
 }
 
@@ -250,7 +278,24 @@ window.addEventListener('load', layout);
 layout();
 requestAnimationFrame(() => {
   document.documentElement.classList.add('is-ready');
+  revealHero();
 });
+
+/* ---------------- deferred section init ---------------- */
+const idle = window.requestIdleCallback || ((fn) => setTimeout(() => fn({ didTimeout: true, timeRemaining: () => 0 }), 120));
+let initDone = false;
+function pumpInit() {
+  if (initDone) return;
+  const more = buildNext();
+  if (!more) {
+    if (!document.getElementById('about-section')) buildAbout();
+    initDone = true;
+  }
+  layout();
+  if (!initDone) idle(pumpInit);
+}
+idle(pumpInit);
+setTimeout(() => { if (!initDone) pumpInit(); }, 800);
 
 /* ---------------- menu ---------------- */
 
@@ -284,7 +329,12 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
-    const y = id === 'about' ? tops[wraps.length - 1] : target.getBoundingClientRect().top + window.scrollY;
+    let y;
+    if (id === 'work') y = storyTop + (spans[0] ? spans[0].len : 0);
+    else if (id === 'about') {
+      const sp = spans.find((x) => x.el.dataset.sec === 'about');
+      y = sp ? storyTop + sp.start : target.getBoundingClientRect().top + window.scrollY;
+    } else y = target.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#' + id);
   });

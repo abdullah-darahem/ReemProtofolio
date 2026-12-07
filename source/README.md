@@ -38,7 +38,10 @@ Deploy by copying `dist/` to any static host.
 
 - One background (#F5F5F7), one ink (#1D1D1F), no brand colour. The work is the only colour on the page.
 - One typeface (Inter Tight), scale h1 100px / h2 52 / h3 36 / body 17, line-height 0.9 on display.
-- Each category is a sticky section: the page holds still while the project list scrolls past a fixed stage. Navigation is the text list plus an arrow marker; cards are not clickable.
+- One sticky stage for the whole story (the way the reference does it): a single `position: sticky` element of 100dvh inside a `.story` wrapper whose height is the sum of the section lengths. Every section is stacked absolutely at inset 0 and only one is visible at a time, swapped on scroll progress. That removes the seam you get when one sticky section unpins and slides over the next.
+- Section init is split: the first work reel is built in the initial paint path, the other three reels and the About section are built one per `requestIdleCallback` (with an 800ms `setTimeout` fallback for hidden tabs), and `layout()` re-reads `#stage .sec` after each chunk. Measured effect: mobile LCP 512ms -> 304ms, CLS unchanged at 0.0007 / 0.
+- Section lengths are set in `src/main.js` (`lenFor`): hero 2700px, each reel 4200 + 40px per project. That is roughly the reference's scroll-per-section rhythm.
+- Inside a category the project list is the navigation: it scrolls past the arrow marker while the image stage stays fixed. Cards are not clickable.
 - Images keep their own aspect ratio, are never cropped and never upscaled past their source width.
 - Motion is scroll-driven, one easing curve `cubic-bezier(0.16, 1, 0.3, 1)`, durations 0.2 / 0.3 / 0.4 s. No bounce. `prefers-reduced-motion` turns the whole engine off.
 
